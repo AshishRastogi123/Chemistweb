@@ -1,0 +1,340 @@
+﻿.preview {
+  container-type: inline-size;
+  position: relative;
+  --accent: #0d9488;
+  --wash: #e0faf4;
+}
+.browser {
+  overflow: hidden;
+  border-radius: 2.7cqw;
+  border: 1px solid #d4e9e8;
+  background: white;
+  box-shadow:
+    0 26px 52px -13px #18595336,
+    0 4px 12px #123a3d0d;
+}
+.chrome,
+.chrome span,
+.storeNav,
+.storeNav strong,
+.storeNav button,
+.shop button,
+.services,
+.services span,
+.wa {
+  display: flex;
+  align-items: center;
+}
+.chrome {
+  height: 7.4cqw;
+  background: #f7f9fb;
+  padding: 0 3cqw;
+  gap: 1cqw;
+  border-bottom: 1px solid #e7ecef;
+}
+.chrome i {
+  height: 1.55cqw;
+  width: 1.55cqw;
+  background: #ff746c;
+  border-radius: 50%;
+}
+.chrome i:nth-child(2) {
+  background: #ffc455;
+}
+.chrome i:nth-child(3) {
+  background: #49cf8a;
+}
+.chrome span {
+  background: white;
+  justify-content: center;
+  gap: 1cqw;
+  border-radius: 1cqw;
+  width: 60%;
+  margin-left: 9%;
+  font-size: 1.95cqw;
+  height: 4.4cqw;
+  color: #556479;
+  border: 1px solid #e5ebef;
+}
+.chrome svg,
+.storeNav button svg {
+  width: 2cqw;
+  height: auto;
+}
+.chrome > svg {
+  margin-left: auto;
+  width: 4cqw;
+  color: #768597;
+}
+.storeNav {
+  height: 10.4cqw;
+  padding: 0 4.2cqw;
+  gap: 3.2cqw;
+}
+.storeNav strong {
+  margin-right: auto;
+  gap: 1cqw;
+  font: 800 3.15cqw "Plus Jakarta Sans Variable";
+  letter-spacing: -0.04em;
+}
+.storeNav strong :is(svg, img) {
+  width: 4.8cqw;
+  height: auto;
+  color: var(--accent);
+}
+.storeNav button {
+  min-height: 44px;
+  font-size: max(12px, 2.05cqw);
+  font-weight: 600;
+  gap: 0.6cqw;
+}
+.storeNav button:last-child {
+  color: var(--accent);
+  border: 1px solid;
+  border-radius: 1cqw;
+  padding: 0.8cqw 1.5cqw;
+}
+.shop {
+  padding: 4.8cqw 5cqw;
+  background:
+    linear-gradient(90deg, var(--wash) 40%, transparent 69%),
+    url(/pharmacy.webp) right center / auto 100% no-repeat;
+}
+.shop h3 {
+  font-size: 5.25cqw;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+}
+.shop h3 span,
+.services svg {
+  color: var(--accent);
+}
+.shop form {
+  display: flex;
+  width: 49cqw;
+  height: max(52px, 7cqw);
+  padding: 0.55cqw;
+  margin: 3.4cqw 0 2.3cqw;
+  border-radius: 1.4cqw;
+  background: white;
+  box-shadow: 0 3px 8px #0b525512;
+}
+.shop input {
+  width: 0;
+  flex: 1;
+  font-size: 16px;
+  min-width: 0;
+  padding: 0 2cqw;
+}
+.shop button {
+  background: var(--accent);
+  border-radius: 1cqw;
+  color: white;
+  justify-content: center;
+}
+.shop form button {
+  width: max(44px, 6cqw);
+}
+.shop svg {
+  width: 3cqw;
+  height: auto;
+}
+.rx {
+  min-height: 44px;
+  height: 6.8cqw;
+  font-size: max(13px, 2.32cqw);
+  font-weight: 600;
+  gap: 1.3cqw;
+  padding: 0 2.8cqw;
+}
+.services {
+  height: 12cqw;
+  justify-content: space-evenly;
+  font-size: 2.03cqw;
+  font-weight: 550;
+  padding-bottom: 1.2cqw;
+}
+.services span {
+  gap: 1cqw;
+}
+.services svg {
+  width: 3.5cqw;
+  height: auto;
+}
+.wa {
+  position: absolute;
+  right: -4%;
+  bottom: -7%;
+  color: white;
+  background: #09874a;
+  min-height: 48px;
+  font-size: max(14px, 2.7cqw);
+  font-weight: 650;
+  gap: 1.5cqw;
+  padding: 2cqw 3cqw;
+  border: 0.65cqw solid white;
+  border-radius: 99px;
+  box-shadow: 0 8px 24px #04633435;
+}
+.wa svg {
+  width: 4.6cqw;
+}
+.theme1 {
+  --accent: #2555ad;
+  --wash: #e7f2ff;
+}
+.theme1 .shop {
+  background-position: left center;
+  background-image:
+    linear-gradient(270deg, var(--wash) 40%, transparent 69%),
+    url(/pharmacy.webp);
+  padding-left: 50cqw;
+}
+.theme1 form {
+  width: 45cqw;
+}
+.theme2 {
+  --accent: #486526;
+  --wash: #f1f6db;
+}
+.theme2 .shop {
+  text-align: center;
+  background: linear-gradient(120deg, #f8f7e5, #dcf4d1);
+}
+.theme2 .shop h3 {
+  font-family: Georgia, serif;
+}
+.theme2 form,
+.theme2 .rx {
+  margin-inline: auto;
+  border-radius: 5cqw;
+}
+.theme2 form button {
+  border-radius: 50%;
+}
+.preview button:hover {
+  filter: brightness(0.9);
+}
+.preview dialog {
+  max-height: 90dvh;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.preview dialog button[aria-label="Close preview"] {
+  position: sticky;
+  top: 0;
+  padding: 10px;
+  background: white;
+  border-radius: 50%;
+}
+@container (width < 530px) {
+  .chrome {
+    height: 34px;
+  }
+  .chrome span {
+    font-size: 11px;
+    height: 23px;
+  }
+  .chrome svg,
+  .storeNav button svg {
+    width: 13px;
+  }
+  .storeNav {
+    height: auto;
+    min-height: 58px;
+    gap: 6px;
+    padding: 6px 3cqw;
+  }
+  .storeNav strong {
+    font-size: clamp(14px, 4.5cqw, 19px);
+  }
+  .storeNav strong :is(svg, img) {
+    width: 1.35em;
+  }
+  .storeNav button:not(:last-child) {
+    display: none;
+  }
+  .storeNav button:last-child {
+    gap: 5px;
+    padding-inline: 9px;
+    border-radius: 8px;
+  }
+  .preview .shop {
+    padding: 0 4cqw 4cqw;
+    background: var(--wash);
+  }
+  .shop h3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-inline: -4cqw;
+    padding-left: 5cqw;
+    min-height: 40cqw;
+    font-size: 7cqw;
+    background:
+      linear-gradient(90deg, var(--wash) 41%, transparent 66%),
+      url(/pharmacy.webp) right center / auto 100% no-repeat;
+  }
+  .shop h3 br {
+    display: none;
+  }
+  .theme1 .shop h3 {
+    padding-left: 52cqw;
+    background:
+      linear-gradient(270deg, var(--wash) 41%, transparent 66%),
+      url(/pharmacy.webp) left center / auto 100% no-repeat;
+  }
+  .theme2 .shop h3 {
+    background: linear-gradient(120deg, #f8f7e5, #dcf4d1);
+    padding: 0;
+  }
+  .shop form,
+  .rx {
+    width: 100%;
+    border-radius: 10px;
+  }
+  .shop form {
+    padding: 4px;
+    margin-block: 12px;
+  }
+  .shop input {
+    padding-inline: 10px;
+  }
+  .shop svg {
+    width: 18px;
+  }
+  .shop form button {
+    border-radius: 8px;
+  }
+  .rx {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .services {
+    font-size: clamp(11px, 3cqw, 13px);
+    height: auto;
+    padding: 14px 0 36px;
+  }
+  .services span {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .services svg {
+    width: 19px;
+  }
+  .wa {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -24px;
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-width: 3px;
+    gap: 7px;
+  }
+  .wa svg {
+    width: 22px;
+  }
+}
