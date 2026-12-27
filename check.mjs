@@ -119,6 +119,14 @@ await page.route("https://formspree.io/**", async (route) => {
     json: { ok: submissions.length > 1 },
   });
 });
+const email = page.locator('#book input[name="email"]');
+for (const invalid of ["", "invalid", "test@example"]) {
+  await email.fill(invalid);
+  await page.locator("#book button").click();
+  if (!(await email.evaluate((el) => !el.validity.valid)) || submissions.length)
+    throw Error("Invalid email accepted");
+}
+await email.fill("owner@example.com");
 await page.locator("#book button").click();
 await page.getByRole("alert").waitFor();
 await page.locator("#book button").click();
@@ -128,6 +136,7 @@ for (const request of submissions) {
   if (
     request.url() !== "https://formspree.io/f/moewyrnr" ||
     request.method() !== "POST" ||
+    !request.postData().includes('name="email"\r\n\r\nowner@example.com') ||
     !request.postData().includes("Start ₹499 + GST Plan") ||
     !request.postData().includes("9876543210")
   )
@@ -139,9 +148,17 @@ await page.locator("#book [name=owner]").fill("Test Owner");
 await page.locator("#book [name=store]").fill("Test Store");
 await page.locator("#book [name=city]").fill("Delhi");
 await page.locator("#book [name=phone]").fill("9876543210");
+await email.fill("demo@example.com");
 await page.locator("#book button").click();
 await page.getByRole("status").getByText("Thank you, Test Owner!").waitFor();
-for (const value of ["Book Free Demo", "Test Owner", "Test Store", "Delhi", "9876543210"]) {
+for (const value of [
+  "Book Free Demo",
+  "Test Owner",
+  "Test Store",
+  "Delhi",
+  "9876543210",
+  "demo@example.com",
+]) {
   if (!submissions[2].postData().includes(value)) throw Error("Missing " + value);
 }
 console.log("Passed");

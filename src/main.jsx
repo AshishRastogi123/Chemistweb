@@ -351,7 +351,21 @@ function Contact({ plan, book, done, setDone }) {
                 </label>
               ),
             )}
-            <label className="sm:col-span-2">
+            <label className="min-w-0">
+              Email Address
+              <input
+                className="field"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                pattern=".+@.+[.].+"
+                title="Enter an email address like name@example.com"
+                disabled={sending}
+              />
+            </label>
+            <label className="min-w-0">
               I’d like to
               <select
                 name="plan"
@@ -367,6 +381,9 @@ function Contact({ plan, book, done, setDone }) {
                 ))}
               </select>
             </label>
+            <p className="sm:col-span-2 text-sm font-normal text-slate-600">
+              We’ll use your email or phone number to follow up on your request.
+            </p>
             {status === "error" && (
               <p role="alert" className="sm:col-span-2 text-red-700">
                 We couldn’t confirm your request. Please try again or contact us
