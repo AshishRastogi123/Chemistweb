@@ -110,8 +110,40 @@ for (const [key, value] of Object.entries({
   city: "Delhi",
 }))
   await page.locator("[name=" + key + "]").fill(value);
+const submissions = [];
+await page.route("https://formspree.io/**", async (route) => {
+  const request = route.request();
+  submissions.push(request);
+  await route.fulfill({
+    status: submissions.length === 1 ? 500 : 200,
+    json: { ok: submissions.length > 1 },
+  });
+});
+await page.locator("#book button").click();
+await page.getByRole("alert").waitFor();
 await page.locator("#book button").click();
 await page.getByRole("status").waitFor();
+if (submissions.length !== 2) throw Error("Unexpected submission count");
+for (const request of submissions) {
+  if (
+    request.url() !== "https://formspree.io/f/moewyrnr" ||
+    request.method() !== "POST" ||
+    !request.postData().includes("Start ₹499 + GST Plan") ||
+    !request.postData().includes("9876543210")
+  )
+    throw Error("Invalid enquiry");
+}
+await page.getByRole("button", { name: "New request" }).click();
+await page.locator("#book select").selectOption("0");
+await page.locator("#book [name=owner]").fill("Test Owner");
+await page.locator("#book [name=store]").fill("Test Store");
+await page.locator("#book [name=city]").fill("Delhi");
+await page.locator("#book [name=phone]").fill("9876543210");
+await page.locator("#book button").click();
+await page.getByRole("status").getByText("Thank you, Test Owner!").waitFor();
+for (const value of ["Book Free Demo", "Test Owner", "Test Store", "Delhi", "9876543210"]) {
+  if (!submissions[2].postData().includes(value)) throw Error("Missing " + value);
+}
 console.log("Passed");
 await browser.close();
 await server.close();

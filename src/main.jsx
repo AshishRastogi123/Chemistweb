@@ -257,6 +257,31 @@ function Proof() {
   );
 }
 function Contact({ plan, book, done, setDone }) {
+  const [status, setStatus] = useState("idle");
+  const sending = status === "sending";
+
+  async function submitRequest(event) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    data.set("plan", plans[plan].option);
+    setStatus("sending");
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      setDone({ owner: data.get("owner"), store: data.get("store"), plan });
+      setStatus("idle");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <section className="contact" id="book">
       <div className="wrap section grid min-[1160px]:grid-cols-[2fr_3fr] items-center gap-10">
@@ -277,11 +302,10 @@ function Contact({ plan, book, done, setDone }) {
             <CircleCheck className="text-teal-700 mb-4" size={40} />
             <h3>Thank you, {done.owner}!</h3>
             <p className="my-4">
-              You completed the {plan ? "website plan" : "free demo"} request
-              for {done.store}. This is a preview. No details were sent or
-              saved.
+              We received your {done.plan ? "website plan" : "free demo"} request
+              for {done.store}.
             </p>
-            {!plan && (
+            {!done.plan && (
               <a
                 className="btn mr-3 mb-3"
                 href={demoLink}
@@ -298,10 +322,9 @@ function Contact({ plan, book, done, setDone }) {
         ) : (
           <form
             className="bg-white rounded-2xl p-6 md:p-8 grid sm:grid-cols-2 gap-4 text-slate-900 text-sm font-semibold"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setDone(Object.fromEntries(new FormData(e.currentTarget)));
-            }}
+            action="https://formspree.io/f/moewyrnr"
+            method="post"
+            onSubmit={submitRequest}
           >
             {["Store Name", "Owner Name", "City", "Phone/WhatsApp Number"].map(
               (label, i) => (
@@ -309,6 +332,7 @@ function Contact({ plan, book, done, setDone }) {
                   {label}
                   <input
                     className="field"
+                    disabled={sending}
                     name={["store", "owner", "city", "phone"][i]}
                     autoComplete={
                       ["organization", "name", "address-level2", "tel"][i]
@@ -331,6 +355,7 @@ function Contact({ plan, book, done, setDone }) {
               I’d like to
               <select
                 name="plan"
+                disabled={sending}
                 className="field"
                 value={plan}
                 onChange={(e) => book(Number(e.target.value))}
@@ -342,8 +367,14 @@ function Contact({ plan, book, done, setDone }) {
                 ))}
               </select>
             </label>
-            <button className="btn sm:col-span-2">
-              {plans[plan].option}
+            {status === "error" && (
+              <p role="alert" className="sm:col-span-2 text-red-700">
+                We couldn’t confirm your request. Please try again or contact us
+                on WhatsApp.
+              </p>
+            )}
+            <button className="btn sm:col-span-2" disabled={sending}>
+              {sending ? "Sending…" : plans[plan].option}
               <ArrowRight />
             </button>
           </form>
